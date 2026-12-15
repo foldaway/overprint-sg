@@ -9,3 +9,10 @@ dist-ssr
 .cache
 server/dist
 public/dist
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.wrangler/
+.dev.vars

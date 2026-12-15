@@ -1,10 +1,11 @@
 {
-  "name": "with-vite-react",
+  "name": "sg-news-overprint",
   "private": true,
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "test": "turbo run test",
     "format": "prettier --write \"**/*.{ts,tsx,md}\""
   },
   "devDependencies": {
@@ -15,5 +16,5 @@
   "engines": {
     "node": ">=24.20.0"
   },
-  "packageManager": "pnpm@11.24.0"
+  "packageManager": "pnpm@12.29.0"
 }

@@ -9,6 +9,18 @@
     "lint": {
       "dependsOn": ["^lint"]
     },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "deploy": {
+      "dependsOn": ["build", "test"],
+      "cache": false
+    },
+    "daily": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["OVERPRINT_EXPORT_URL", "EXPORT_TOKEN", "DATA_DIR"]
+    },
     "dev": {
       "cache": false,
       "persistent": true
