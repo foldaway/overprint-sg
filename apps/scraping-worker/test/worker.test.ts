@@ -1,5 +1,5 @@
 import { RECORD_SCHEMA_VERSION, type NewsRecord } from "@overprint/schema";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Env } from "../src/env.js";
 import worker from "../src/index.js";
 import { createTestD1, type TestD1Database } from "./d1-helper.js";
@@ -117,17 +117,34 @@ describe("scraping-worker handlers and D1 schema", () => {
     expect(postHealthResponse.status).toBe(404);
   });
 
-  it("executes the scheduled cron handler stub cleanly", async () => {
-    const { ctx } = createStubExecutionContext();
-    const controller: ScheduledController = {
-      scheduledTime: Date.parse("2026-12-16T01:00:00Z"),
-      cron: "0 * * * *",
-      noRetry() {},
-    };
+  it("runs ingestion and the alert check through ctx.waitUntil on the scheduled trigger", async () => {
+    // Never hit the live feeds: every request answers 503, so each feed fails in isolation.
+    const fetchStub = vi.fn(() => Promise.resolve(new Response("", { status: 503 })));
+    vi.stubGlobal("fetch", fetchStub);
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    try {
+      const { ctx, waitUntilPromises } = createStubExecutionContext();
+      const controller: ScheduledController = {
+        scheduledTime: Date.parse("2026-12-16T01:00:00Z"),
+        cron: "0 * * * *",
+        noRetry() {},
+      };
 
-    await expect(
-      worker.scheduled(controller, env, ctx),
-    ).resolves.toBeUndefined();
+      await expect(
+        worker.scheduled(controller, env, ctx),
+      ).resolves.toBeUndefined();
+      expect(waitUntilPromises).toHaveLength(1);
+      await expect(Promise.all(waitUntilPromises)).resolves.toBeDefined();
+
+      expect(fetchStub).toHaveBeenCalledTimes(7);
+      // The empty database triggers the missing-data warning; no webhook URL is configured.
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+      errorSpy.mockRestore();
+      warnSpy.mockRestore();
+    }
   });
 
   it("applies schema.sql with records table and required indexes", async () => {
