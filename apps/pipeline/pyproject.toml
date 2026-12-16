@@ -1,0 +1,28 @@
+[project]
+name = "overprint-pipeline"
+version = "0.1.0"
+description = "Daily data pipeline for the Overprint Singapore news project."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jsonschema>=4.23",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/overprint_pipeline"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

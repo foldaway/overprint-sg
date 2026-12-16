@@ -1,0 +1,12 @@
+{
+  "name": "@overprint/pipeline",
+  "private": true,
+  "scripts": {
+    "lint": "uv run ruff check .",
+    "test": "uv run pytest",
+    "daily": "uv run python -m overprint_pipeline.daily"
+  },
+  "dependencies": {
+    "@overprint/schema": "workspace:*"
+  }
+}
