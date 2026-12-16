@@ -1,5 +1,6 @@
 import { checkMissingDataAndAlert } from "./alerts.js";
 import type { Env } from "./env.js";
+import { handleExport } from "./export.js";
 import { ingestAllFeeds } from "./ingest.js";
 
 async function fetch(
@@ -7,12 +8,14 @@ async function fetch(
   env: Env,
   ctx: ExecutionContext,
 ): Promise<Response> {
-  void env;
   void ctx;
 
   const url = new URL(request.url);
   if (request.method === "GET" && url.pathname === "/health") {
     return Response.json({ ok: true }, { status: 200 });
+  }
+  if (url.pathname === "/export") {
+    return handleExport(request, env);
   }
 
   return Response.json({ error: "Not Found" }, { status: 404 });
