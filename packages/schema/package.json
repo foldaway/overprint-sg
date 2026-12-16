@@ -1,0 +1,30 @@
+{
+  "name": "@overprint/schema",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./record.schema.json": "./record.schema.json"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-types.mjs",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^24.19.5",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "eslint": "10.9.1",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

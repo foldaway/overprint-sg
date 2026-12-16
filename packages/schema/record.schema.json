@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://overprint.sg/schemas/record.schema.json",
+  "title": "NewsRecord",
+  "description": "Normalized Singapore news metadata record (v1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "native_id",
+    "source",
+    "sections",
+    "subsection",
+    "format",
+    "url",
+    "title",
+    "standfirst",
+    "published_at",
+    "fetched_at",
+    "schema_version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "native_id": {
+      "type": ["string", "null"]
+    },
+    "source": {
+      "type": "string",
+      "enum": ["cna", "st", "asiaone", "independent", "mothership"]
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "subsection": {
+      "type": ["string", "null"]
+    },
+    "format": {
+      "type": "string",
+      "enum": ["news", "commentary", "explainer", "column", "lifestyle"]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "standfirst": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "fetched_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  }
+}
