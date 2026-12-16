@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet title="XSL_formatting" type="text/xsl" href="/static/rss/nolsol.xsl"?>
+<rss version="2.0" xml:base="https://www.channelnewsasia.com/"  xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <channel>
+    <title>Latest News</title>
+    <link>https://www.channelnewsasia.com/</link>
+    <description>mediacorp feed news</description>
+            <lastBuildDate>Wed, 16 Dec 2026 08:57:41 +0800 </lastBuildDate>
+              <generator>Mediacorp</generator>
+              <ttl> 20 </ttl>
+        <image>
+        <url>https://www.channelnewsasia.com/image/8395694/1x1/114/114/eb06a179c414e4534ff4417b64f3710c/kC/apple-touch-icon.png</url>
+                  <title>Latest News</title>
+                <link>https://www.channelnewsasia.com/</link>
+        <width>114</width>
+                <height>114</height>
+                <description>mediacorp feed news</description>
+      </image>
+        
+    <item>
+  <title>Australia&#039;s Universal Store reports cyber breach involving customer, employee data</title>
+  <link>https://www.channelnewsasia.com/business/australias-universal-store-reports-cyber-breach-involving-customer-employee-data-6719031</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 08:53:50 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/australias-universal-store-reports-cyber-breach-involving-customer-employee-data-6719031</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--aTx0UTUv--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-16T005350Z_1_LYNXNPEMBF02J_RTROPTP_3_CYBERSECURITY-PHP.JPG?itok=cAxEETnZ" width="830" height="468" />
+    </item>
+<item>
+  <title>Japan Dec manufacturing activity hits four-month high, PMI shows</title>
+  <link>https://www.channelnewsasia.com/business/japan-dec-manufacturing-activity-hits-four-month-high-pmi-shows-6719001</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 08:32:34 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/japan-dec-manufacturing-activity-hits-four-month-high-pmi-shows-6719001</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--IlE0dAPW--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-16T003234Z_1_LYNXNPEMBF01D_RTROPTP_3_USA-TRUMP-TARIFFS-JAPAN-AUTOS.JPG?itok=WSJDiQNg" width="830" height="468" />
+    </item>
+<item>
+  <title>Lynx Software hires Goldman to explore sale, sources say</title>
+  <link>https://www.channelnewsasia.com/business/lynx-software-hires-goldman-explore-sale-sources-say-6718981</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 08:18:25 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/lynx-software-hires-goldman-explore-sale-sources-say-6718981</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--9hqGg08a--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-16T001825Z_1_LYNXNPEMBF00Z_RTROPTP_3_GOLDMAN-SACHS-FINANCE-SUSTAINABLE.JPG?itok=mq3V19Zp" width="830" height="468" />
+    </item>
+<item>
+  <title>Japan exports rise 11.5% year/year in November</title>
+  <link>https://www.channelnewsasia.com/business/japan-exports-rise-115-yearyear-in-november-6718951</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 08:01:01 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/japan-exports-rise-115-yearyear-in-november-6718951</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--mL7Pm_PI--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-16T000101Z_1_LYNXNPEMBF004_RTROPTP_3_JAPAN-ECONOMY-TRADE.JPG?itok=-ej03pw-" width="830" height="468" />
+    </item>
+<item>
+  <title>Kalshi asks US Supreme Court to intervene in prediction markets disputes</title>
+  <link>https://www.channelnewsasia.com/business/kalshi-asks-us-supreme-court-intervene-in-prediction-markets-disputes-6718906</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 07:17:42 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/kalshi-asks-us-supreme-court-intervene-in-prediction-markets-disputes-6718906</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--XA3u-s5R--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T231742Z_4_LYNXNPEMBE2AV_RTROPTP_3_KALSHI-MASSACHUSETTS-LAWSUIT.JPG?itok=D-gNFh7_" width="830" height="468" />
+    </item>
+<item>
+  <title>Allstate investigates AI-driven cyberattacks, sees no material financial impact</title>
+  <link>https://www.channelnewsasia.com/business/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-6718881</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 07:09:13 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-6718881</guid>
+    <category>Business</category>
+    <media:thumbnail />
+    </item>
+<item>
+  <title>Explainer-What is OpenAI&#039;s Skydive, and how does it let ChatGPT run your computer?</title>
+  <link>https://www.channelnewsasia.com/business/explainer-what-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-6718826</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 06:46:33 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/explainer-what-openais-skydive-and-how-does-it-let-chatgpt-run-your-computer-6718826</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--nHRfGGNT--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T225302Z_2_LYNXNPEMBE2BF_RTROPTP_3_OPENAI-CHINA.JPG?itok=PTmFemfc" width="830" height="468" />
+    </item>
+<item>
+  <title>French lawmakers pass bill expanding cybersecurity obligations</title>
+  <link>https://www.channelnewsasia.com/business/french-lawmakers-pass-bill-expanding-cybersecurity-obligations-6718791</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 06:19:49 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/french-lawmakers-pass-bill-expanding-cybersecurity-obligations-6718791</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--3MviCouq--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-16T002632Z_2_LYNXNPEMBE29Y_RTROPTP_3_FRANCE-BUDGET.JPG?itok=60h8nXpZ" width="830" height="468" />
+    </item>
+<item>
+  <title>Commentary: There’s more at stake than prices in the proposed StarHub-M1 deal</title>
+  <link>https://www.channelnewsasia.com/commentary/starhub-m1-merger-prices-plans-5g-coverage-security-6717291</link>
+    <description>Capabilities to address challenges such as scams, and the quality of products and services from the telcos should also be considered when assessing the proposed merger, says strategic consultancy managing director Nicholas Fang.</description>
+  <pubDate>Wed, 16 Dec 2026 06:00:00 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/commentary/starhub-m1-merger-prices-plans-5g-coverage-security-6717291</guid>
+    <category>Commentary ,Singapore ,Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--EOBhuSM3--/c_crop,h_758,w_1347,x_1,y_87/fl_relative,g_south_east,l_mediacorp:cna:watermark:2021-08:cna,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/mediacorp/cna/image/2026/09/23/copy_of_copy_of_54_hero_image_composites.png?itok=E0vLMnkF" width="830" height="468" />
+    </item>
+<item>
+  <title>Commentary: A cyberattack every 6 minutes - that&#039;s just the beginning</title>
+  <link>https://www.channelnewsasia.com/commentary/cyberattack-woolworths-changi-data-breach-artex-6717441</link>
+    <description>Company leaders and policymakers can’t say they weren’t warned when alarm bells keep blaring, says Catherine Thorbecke for Bloomberg Opinion.</description>
+  <pubDate>Wed, 16 Dec 2026 05:59:00 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/commentary/cyberattack-woolworths-changi-data-breach-artex-6717441</guid>
+    <category>Commentary ,World ,Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s---PedZmsI--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-01-05T231706Z_1_LYNXMPEM04183_RTROPTP_3_CYBER-ATTACK.JPG?itok=nIbeEYF4" width="830" height="468" />
+    </item>
+<item>
+  <title>Nvidia provided Oracle&#039;s $15.7 billion equipment financing, Semafor reports</title>
+  <link>https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 05:36:21 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/nvidia-provided-oracles-157-billion-equipment-financing-semafor-reports-6718741</guid>
+    <category>Business</category>
+    <media:thumbnail />
+    </item>
+<item>
+  <title>Michigan sues Meta over allegedly profiting from scam advertisements</title>
+  <link>https://www.channelnewsasia.com/business/michigan-sues-meta-over-allegedly-profiting-scam-advertisements-6718716</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 05:26:14 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/michigan-sues-meta-over-allegedly-profiting-scam-advertisements-6718716</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--5C1lyOus--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T225156Z_4_LYNXNPEMBE26T_RTROPTP_3_META-FRANCE-ANTITRUST.JPG?itok=eIuBQ8jJ" width="830" height="468" />
+    </item>
+<item>
+  <title>Vulnerabilities in AI financing could amplify a market correction, says Bank of Canada</title>
+  <link>https://www.channelnewsasia.com/business/vulnerabilities-in-ai-financing-could-amplify-market-correction-says-bank-canada-6718571</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 03:23:34 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/vulnerabilities-in-ai-financing-could-amplify-market-correction-says-bank-canada-6718571</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--bHpMgGbi--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T192334Z_1_LYNXNPEMBE20V_RTROPTP_3_CANADA-CENBANK.JPG?itok=ZnuJPVDk" width="830" height="468" />
+    </item>
+<item>
+  <title>US regulators tell Congress consumers&#039; money is safe amid rising cyber risks</title>
+  <link>https://www.channelnewsasia.com/business/us-regulators-tell-congress-consumers-money-safe-amid-rising-cyber-risks-6718521</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 02:33:11 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/us-regulators-tell-congress-consumers-money-safe-amid-rising-cyber-risks-6718521</guid>
+    <category>Business</category>
+    <media:thumbnail />
+    </item>
+<item>
+  <title>Principal Financial restores systems after nearly two-week cyber disruption</title>
+  <link>https://www.channelnewsasia.com/business/principal-financial-restores-systems-after-nearly-two-week-cyber-disruption-6718526</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 02:30:10 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/principal-financial-restores-systems-after-nearly-two-week-cyber-disruption-6718526</guid>
+    <category>Business</category>
+    <media:thumbnail />
+    </item>
+<item>
+  <title>Imperial Brands rejects initial Altria, Japan Tobacco takeover bid, source says</title>
+  <link>https://www.channelnewsasia.com/business/imperial-brands-rejects-initial-altria-japan-tobacco-takeover-bid-source-says-6718421</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 01:35:37 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/imperial-brands-rejects-initial-altria-japan-tobacco-takeover-bid-source-says-6718421</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--DrPA9Fnz--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T215447Z_3_LYNXNPEMBE1V2_RTROPTP_3_IMPERIAL-BRANDS-M-A-JAPAN-TOBACCO-ALTRIA.JPG?itok=nL1hrFY5" width="830" height="468" />
+    </item>
+<item>
+  <title>Coinbase launches US stock &#039;perps&#039; as it takes on exchange operators</title>
+  <link>https://www.channelnewsasia.com/business/coinbase-launches-us-stock-perps-it-takes-exchange-operators-6718231</link>
+    <description></description>
+  <pubDate>Wed, 16 Dec 2026 00:02:49 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/coinbase-launches-us-stock-perps-it-takes-exchange-operators-6718231</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--Fp5_CfCY--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T162841Z_2_LYNXNPEMBE1OT_RTROPTP_3_COINBASE-PERPETUAL-FUTURES.JPG?itok=2YJjzxF6" width="830" height="468" />
+    </item>
+<item>
+  <title>Swiss-based Terra Quantum pushes $3.5 billion listing into 2027</title>
+  <link>https://www.channelnewsasia.com/business/swiss-based-terra-quantum-pushes-35-billion-listing-2027-6718111</link>
+    <description></description>
+  <pubDate>Tue, 15 Dec 2026 22:56:53 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/swiss-based-terra-quantum-pushes-35-billion-listing-2027-6718111</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--ty6XX8w8--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T181923Z_2_LYNXNPEMBE1IT_RTROPTP_3_TERRA-QUANTUM-USA-AIR-FORCE.JPG?itok=8juYyDY5" width="830" height="468" />
+    </item>
+<item>
+  <title>New York Times signs expanded AI content deal with Google</title>
+  <link>https://www.channelnewsasia.com/business/new-york-times-signs-expanded-ai-content-deal-google-6718016</link>
+    <description></description>
+  <pubDate>Tue, 15 Dec 2026 22:13:35 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/new-york-times-signs-expanded-ai-content-deal-google-6718016</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--8YVGYldi--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T163034Z_3_LYNXNPEMBE1FR_RTROPTP_3_SPIRIT-GOOGLE.JPG?itok=ImRQZBbS" width="830" height="468" />
+    </item>
+<item>
+  <title>Oracle shares jump as cloud growth, funding plans calm AI payoff concerns</title>
+  <link>https://www.channelnewsasia.com/business/oracle-shares-jump-cloud-growth-funding-plans-calm-ai-payoff-concerns-6718011</link>
+    <description></description>
+  <pubDate>Tue, 15 Dec 2026 22:05:55 +0800</pubDate>
+    <guid isPermaLink="false">https://www.channelnewsasia.com/business/oracle-shares-jump-cloud-growth-funding-plans-calm-ai-payoff-concerns-6718011</guid>
+    <category>Business</category>
+    <media:thumbnail url="https://dam.mediacorp.sg/image/upload/s--KW1rEP-d--/fl_relative,g_south_east,l_mediacorp:cna:watermark:2024-04:reuters_1,w_0.1/f_auto,q_auto/c_fill,g_auto,h_468,w_830/v1/one-cms/core/2026-12-15T155934Z_1_LYNXNPEMBE1OK_RTROPTP_3_ORACLE-RESULTS.JPG?itok=cjoc2f52" width="830" height="468" />
+    </item>
+
+  </channel>
+</rss>
