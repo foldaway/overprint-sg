@@ -1,0 +1,52 @@
+name: Deploy Scraping Worker
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/scraping-worker/**"
+      - "packages/schema/**"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/deploy-scraping-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Verify and Deploy Worker
+    runs-on: ubuntu-latest
+    steps:
+      # Run before checkout so `version: 12` does not conflict with `package.json#packageManager`.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install JavaScript dependencies
+        run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
+
+      - name: Lint, test, and build scraping worker
+        run: pnpm turbo run lint test build --filter=@overprint/scraping-worker
+
+      - name: Deploy scraping worker to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo "::notice::Skipping Worker deploy because CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not configured."
+            exit 0
+          fi
+          pnpm --filter @overprint/scraping-worker exec wrangler deploy
