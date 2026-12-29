@@ -447,7 +447,7 @@ describe("toUtcIso", () => {
 });
 
 describe("buildUserAgent", () => {
-  const base = "OverprintSG/0.1 (+https://github.com/alphatrl/overprint-sg)";
+  const base = "OverprintSG/0.1 (+https://github.com/foldaway/overprint-sg)";
 
   it("returns the base value when no contact is given", () => {
     expect(buildUserAgent()).toBe(base);
@@ -464,7 +464,7 @@ describe("buildUserAgent", () => {
 
   it("appends a trimmed contact", () => {
     expect(buildUserAgent("  ops@example.com ")).toBe(
-      "OverprintSG/0.1 (+https://github.com/alphatrl/overprint-sg; ops@example.com)",
+      "OverprintSG/0.1 (+https://github.com/foldaway/overprint-sg; ops@example.com)",
     );
   });
 });

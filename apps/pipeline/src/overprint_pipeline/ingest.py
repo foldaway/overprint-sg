@@ -14,7 +14,7 @@ from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from overprint_pipeline.schema import validate_record
 
-USER_AGENT = "OverprintSG/0.1 (+https://github.com/alphatrl/overprint-sg)"
+USER_AGENT = "OverprintSG/0.1 (+https://github.com/foldaway/overprint-sg)"
 SGT = timezone(timedelta(hours=8), "SGT")
 
 
