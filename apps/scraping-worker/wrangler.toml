@@ -8,5 +8,4 @@ crons = ["0 * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "overprint-staging"
-# Placeholder ID for local development and dry-run builds; replaced with the real D1 database UUID at deploy time.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "3e80c20e-4b3d-4376-a6e6-9acf851aa835"
