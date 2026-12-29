@@ -34,7 +34,7 @@ jobs:
           enable-cache: true
 
       - name: Install JavaScript dependencies
-        run: pnpm install --frozen-lockfile --config.strict-dep-builds=false
+        run: pnpm install --frozen-lockfile
 
       - name: Sync Python dependencies
         run: uv sync --frozen --directory apps/pipeline
