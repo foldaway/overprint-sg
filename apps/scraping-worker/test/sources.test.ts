@@ -436,6 +436,26 @@ describe("source-specific rules and edge cases", () => {
     }
   });
 
+  it("truncates AsiaOne run-on <description> paragraphs to the first sentence", async () => {
+    const asiaone = getRssSource("asiaone", "singapore");
+    const rawItems = parseRssFeed(fixture("asiaone-singapore.xml"));
+    expect(rawItems).toHaveLength(10);
+
+    for (const item of rawItems) {
+      const fullCleanedBody = cleanText(item.description);
+      const record = await rssItemToRecord(asiaone, item, FETCHED_AT);
+      expect(record).not.toBeNull();
+
+      // The feed carries several paragraphs; only the first sentence is kept.
+      expect(fullCleanedBody.length).toBeGreaterThan(500);
+      expect(record!.standfirst.length).toBeGreaterThan(40);
+      expect(record!.standfirst.length).toBeLessThan(400);
+      expect(record!.standfirst).toMatch(/[.!?]["'\u2019\u201d)]*$/);
+      // No sentence end may be glued to a following capital letter.
+      expect(record!.standfirst).not.toMatch(/[a-z][.!?][A-Z]/);
+    }
+  });
+
   it("truncates Independent full-body <description> to the first sentence and keeps all 12 items", async () => {
     const independent = getRssSource("independent", "singapore");
     const rawItems = parseRssFeed(fixture("independent.xml"));

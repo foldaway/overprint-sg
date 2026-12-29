@@ -154,6 +154,44 @@ export function extractFirstSentence(text: string): string {
   return normalised;
 }
 
+/**
+ * Sentence end glued to the next sentence: a lowercase letter, digit or
+ * closing bracket, sentence punctuation, optional closing quotes, then an
+ * (optionally quoted) uppercase letter with no space in between.
+ * Requiring a lowercase letter or digit before the punctuation leaves
+ * all-capital abbreviations such as "U.S.Army" alone.
+ */
+const RUN_ON_SENTENCE_PATTERN =
+  /([a-z0-9)\]%][.!?]+)(["'\u2019\u201d)\]]*)(?=["'\u2018\u201c]?[A-Z])/g;
+
+function countStraightDoubleQuotes(text: string): number {
+  return text.split('"').length - 1;
+}
+
+/**
+ * Insert a space between sentences that a feed joined without whitespace
+ * (AsiaOne joins its paragraphs as "money.However"), so that
+ * `extractFirstSentence` can find the first sentence end.
+ *
+ * A straight `"` after the punctuation is ambiguous. It closes a quote when
+ * an odd number of `"` come before it; otherwise it opens the next sentence
+ * and the space goes before it.
+ */
+export function separateRunOnSentences(text: string): string {
+  return text.replace(
+    RUN_ON_SENTENCE_PATTERN,
+    (_match, end: string, closers: string, offset: number) => {
+      if (closers.endsWith('"')) {
+        const before = text.slice(0, offset + end.length + closers.length - 1);
+        if (countStraightDoubleQuotes(before) % 2 === 0) {
+          return `${end}${closers.slice(0, -1)} "`;
+        }
+      }
+      return `${end}${closers} `;
+    },
+  );
+}
+
 const ISO_WITHOUT_ZONE_PATTERN = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/;
 const STRICT_UTC_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 

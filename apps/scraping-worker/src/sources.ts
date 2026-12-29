@@ -9,6 +9,7 @@ import {
   cleanText,
   computeRecordId,
   extractFirstSentence,
+  separateRunOnSentences,
   toUtcIso,
 } from "./normalise.js";
 import type { HeadMeta } from "./parsers/headmeta.js";
@@ -38,8 +39,10 @@ export interface RssSourceConfig extends BaseSourceConfig {
   readonly nativeIdFromGuid?: RegExp;
   /** Map the first non-empty `<category>` label to a kebab-case `subsection` (The Independent). */
   readonly subsectionFromCategory?: boolean;
-  /** Keep only the first sentence of cleaned `<description>` (The Independent full-text feed). */
+  /** Keep only the first sentence of cleaned `<description>` (The Independent and AsiaOne full-text feeds). */
   readonly firstSentenceStandfirst?: boolean;
+  /** Feed joins paragraphs with no whitespace ("money.However"); separate sentences before cutting (AsiaOne). */
+  readonly runOnParagraphs?: boolean;
 }
 
 export interface SitemapSourceConfig extends BaseSourceConfig {
@@ -136,6 +139,8 @@ export const SOURCES: readonly SourceConfig[] = [
     url: "https://www.asiaone.com/rss-feed/2",
     alertWindowHours: 6,
     nativeIdFromGuid: /^(\d+)$/,
+    firstSentenceStandfirst: true,
+    runOnParagraphs: true,
     skipUrl: /live-blog/i,
     formatRules: [
       [/^(?:Commentary|Opinion)\s*:|\/commentary\//i, "commentary"],
@@ -284,7 +289,10 @@ export async function rssItemToRecord(
     return null;
   }
 
-  const cleanedDescription = cleanText(item.description);
+  const cleanedText = cleanText(item.description);
+  const cleanedDescription = source.runOnParagraphs
+    ? separateRunOnSentences(cleanedText)
+    : cleanedText;
   const standfirst = source.firstSentenceStandfirst
     ? extractFirstSentence(cleanedDescription)
     : cleanedDescription;

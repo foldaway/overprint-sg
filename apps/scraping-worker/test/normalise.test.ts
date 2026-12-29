@@ -5,6 +5,7 @@ import {
   cleanText,
   computeRecordId,
   extractFirstSentence,
+  separateRunOnSentences,
   toUtcIso,
 } from "../src/normalise.js";
 
@@ -285,6 +286,45 @@ describe("extractFirstSentence", () => {
     expect(extractFirstSentence("J. K. Rowling visited S'pore. Fans cheered.")).toBe(
       "J. K. Rowling visited S'pore.",
     );
+  });
+
+  it("separates sentences that a feed joined without whitespace", () => {
+    expect(separateRunOnSentences("save time and money.However, its use drew reactions.")).toBe(
+      "save time and money. However, its use drew reactions.",
+    );
+    expect(separateRunOnSentences("on Wednesday (Dec 9).Most vendors agreed.")).toBe(
+      "on Wednesday (Dec 9). Most vendors agreed.",
+    );
+    expect(separateRunOnSentences("he said.\u201cWe are ready,\u201d she said.\u201dThen")).toBe(
+      "he said. \u201cWe are ready,\u201d she said.\u201d Then",
+    );
+    expect(separateRunOnSentences("Is it open?Yes.")).toBe("Is it open? Yes.");
+    expect(separateRunOnSentences('MFA said on Tuesday."The strikes must stop."')).toBe(
+      'MFA said on Tuesday. "The strikes must stop."',
+    );
+    expect(separateRunOnSentences('He said "we are ready."Then he left.')).toBe(
+      'He said "we are ready." Then he left.',
+    );
+  });
+
+  it("leaves abbreviations, decimals, domains and spaced text unchanged", () => {
+    for (const text of [
+      "The U.S.Army arrived.",
+      "Prices rose 3.5 per cent.",
+      "Visit asiaone.com today.",
+      "First one. Second one.",
+      "S$1.50 per item.",
+    ]) {
+      expect(separateRunOnSentences(text)).toBe(text);
+    }
+  });
+
+  it("finds the first sentence of run-on paragraphs once they are separated", () => {
+    expect(
+      extractFirstSentence(
+        separateRunOnSentences("Vendors saved money.However, its use drew reactions.Most agreed."),
+      ),
+    ).toBe("Vendors saved money.");
   });
 
   it("does not split on decimal numbers", () => {

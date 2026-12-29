@@ -13,7 +13,7 @@ Public metadata records and derived analytical outputs for **SG News Overprint**
 > **Salience, not intent:** SG News Overprint measures **how much media attention topics, words, and phrases receive over time**, overall and per outlet — **not** what any editor, journalist, or policymaker intended.
 
 Key methodological caveats for v1:
-- **Metadata only:** All counts and rankings operate on headlines and one-line standfirsts. Full article text is not collected in v1 (for outlets such as *The Independent Singapore* whose RSS feeds carry full text, collection truncates descriptions to the first sentence).
+- **Metadata only:** All counts and rankings operate on headlines and one-line standfirsts. Full article text is not collected in v1 (for outlets such as *The Independent Singapore* and *AsiaOne* whose RSS feeds carry full text, collection truncates descriptions to the first sentence).
 - **Editorial format separation:** Commentary, explainers, columns, and lifestyle items are retained and tagged via `format` so default per-outlet phrase rankings can isolate `format = "news"` while still allowing separate analysis of commentary trends. Live blogs are excluded at collection time.
 - **Wire copy in business feeds:** Without article bodies, v1 cannot reliably separate syndicated agency copy (such as Reuters, AFP, or Bloomberg) inside Business feeds. Asia and World feeds are excluded to minimise agency spillover.
 
