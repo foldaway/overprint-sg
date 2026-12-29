@@ -447,7 +447,7 @@ describe("toUtcIso", () => {
 });
 
 describe("buildUserAgent", () => {
-  const base = "SGNewsOverprint/0.1 (+https://github.com/sg-news-overprint/sg-news-overprint)";
+  const base = "SGNewsOverprint/0.1 (+https://github.com/alphatrl/sg-news-overprint)";
 
   it("returns the base value when no contact is given", () => {
     expect(buildUserAgent()).toBe(base);
@@ -464,7 +464,7 @@ describe("buildUserAgent", () => {
 
   it("appends a trimmed contact", () => {
     expect(buildUserAgent("  ops@example.com ")).toBe(
-      "SGNewsOverprint/0.1 (+https://github.com/sg-news-overprint/sg-news-overprint; ops@example.com)",
+      "SGNewsOverprint/0.1 (+https://github.com/alphatrl/sg-news-overprint; ops@example.com)",
     );
   });
 });
