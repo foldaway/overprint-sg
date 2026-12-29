@@ -71,6 +71,10 @@ jobs:
           INPUT_DATE: ${{ inputs.date }}
         run: |
           if [ -n "${INPUT_DATE:-}" ]; then
+            if ! [[ "$INPUT_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::error::date must be YYYY-MM-DD"
+              exit 1
+            fi
             TARGET_DATE="$INPUT_DATE"
           else
             TARGET_DATE="$(python3 -c 'from datetime import datetime, timedelta, timezone; print((datetime.now(timezone(timedelta(hours=8))) - timedelta(days=1)).strftime("%Y-%m-%d"))')"
