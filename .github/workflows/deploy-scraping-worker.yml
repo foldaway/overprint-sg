@@ -19,17 +19,15 @@ jobs:
     name: Verify and Deploy Worker
     runs-on: ubuntu-latest
     steps:
-      # Run before checkout so `version: 12` does not conflict with `package.json#packageManager`.
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12
-
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      # Reads the exact pnpm version from package.json#packageManager.
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "pnpm"
