@@ -6,7 +6,7 @@
  */
 
 const USER_AGENT_BASE = "OverprintSG/0.1";
-const USER_AGENT_REPO_URL = "https://github.com/alphatrl/overprint-sg";
+const USER_AGENT_REPO_URL = "https://github.com/foldaway/overprint-sg";
 
 /**
  * Canonical form of an article URL: lowercase scheme and host, original path,
