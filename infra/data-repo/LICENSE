@@ -1,11 +1,11 @@
-SG News Overprint — Data License Notice
-=======================================
+Overprint SG — Data License Notice
+==================================
 
 1. Scope and Publisher Intellectual Property Notice
 ---------------------------------------------------
 
-This repository (`sg-news-overprint-data`) contains normalized news metadata
-records and derived analytical datasets compiled by the SG News Overprint
+This repository (`overprint-sg-data`) contains normalized news metadata
+records and derived analytical datasets compiled by the Overprint SG
 project.
 
 - **Original Publisher Content:** Original article headlines (`title`),
@@ -22,13 +22,13 @@ project.
   dataset compilation, normalized record schema fields and classifications
   (`id`, `sections`, `subsection`, `format`, timestamps, and deduplicated
   monthly JSONL structure), n-gram keyness tables, topic models, story
-  clusters, and summary statistics produced by SG News Overprint are licensed
+  clusters, and summary statistics produced by Overprint SG are licensed
   under the **Creative Commons Attribution 4.0 International License
   (CC BY 4.0)**.
 
 - **Workflow and Automation Code (MIT):** Repository workflow configurations
   (such as `.github/workflows/daily.yml`) are licensed under the MIT License,
-  matching the companion `sg-news-overprint` source repository.
+  matching the companion `overprint-sg` source repository.
 
 2. Creative Commons Attribution 4.0 International — Summary
 -----------------------------------------------------------
@@ -43,7 +43,7 @@ You are free to:
   purpose, even commercially.
 
 Under the following terms:
-- **Attribution** — You must give appropriate credit to **SG News Overprint**
+- **Attribution** — You must give appropriate credit to **Overprint SG**
   (and attribute original headlines/standfirsts to their respective outlets
   where applicable), provide a link to the license
   (https://creativecommons.org/licenses/by/4.0/), and indicate if changes were

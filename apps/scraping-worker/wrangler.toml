@@ -1,4 +1,4 @@
-name = "sg-news-overprint-scraper"
+name = "overprint-sg-scraper"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 

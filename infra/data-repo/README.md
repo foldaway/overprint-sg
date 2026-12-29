@@ -1,16 +1,16 @@
-# SG News Overprint — Public Data (`sg-news-overprint-data`)
+# Overprint SG — Public Data (`overprint-sg-data`)
 
-Public metadata records and derived analytical outputs for **SG News Overprint**, tracking themes, overused phrases, and media attention across Singapore news outlets over time.
+Public metadata records and derived analytical outputs for **Overprint SG**, tracking themes, overused phrases, and media attention across Singapore news outlets over time.
 
-- **Code repository:** `sg-news-overprint` (`@overprint/scraping-worker`, `@overprint/pipeline`, `@overprint/schema`, `@overprint/web`)
-- **Data repository:** `sg-news-overprint-data` (seeded from `infra/data-repo/` in the code repository)
+- **Code repository:** `overprint-sg` (`@overprint/scraping-worker`, `@overprint/pipeline`, `@overprint/schema`, `@overprint/web`)
+- **Data repository:** `overprint-sg-data` (seeded from `infra/data-repo/` in the code repository)
 - **What is collected (v1):** Normalized article metadata — headlines (`title`), one-line summaries (`standfirst`), canonical URLs, timestamps, outlet identifiers, section tags, and editorial format classifications. **No full article bodies are stored.**
 
 ---
 
 ## 1. Salience Framing and Scope
 
-> **Salience, not intent:** SG News Overprint measures **how much media attention topics, words, and phrases receive over time**, overall and per outlet — **not** what any editor, journalist, or policymaker intended.
+> **Salience, not intent:** Overprint SG measures **how much media attention topics, words, and phrases receive over time**, overall and per outlet — **not** what any editor, journalist, or policymaker intended.
 
 Key methodological caveats for v1:
 - **Metadata only:** All counts and rankings operate on headlines and one-line standfirsts. Full article text is not collected in v1 (for outlets such as *The Independent Singapore* and *AsiaOne* whose RSS feeds carry full text, collection truncates descriptions to the first sentence).
@@ -22,7 +22,7 @@ Key methodological caveats for v1:
 ## 2. Repository Layout
 
 ```text
-sg-news-overprint-data/
+overprint-sg-data/
   meta/
     {source}/
       {YYYY}/
@@ -93,29 +93,29 @@ Every line in `meta/{source}/{YYYY}/{MM}.jsonl` is a UTF-8 JSON object validated
 
 ### Step A — Create the GitHub Repositories
 1. Create two public repositories under the **same GitHub user or organisation** (`<owner>`):
-   - `<owner>/sg-news-overprint` (monorepo code)
-   - `<owner>/sg-news-overprint-data` (public JSONL data and daily workflow)
-   > Both repositories must share the same owner because `daily.yml` checks out `${{ github.repository_owner }}/sg-news-overprint` alongside `sg-news-overprint-data` and pushes using the built-in `GITHUB_TOKEN` (no Personal Access Token required).
-2. Push the monorepo to `<owner>/sg-news-overprint` (`main` branch).
-3. Initialize `<owner>/sg-news-overprint-data` by copying everything inside `infra/data-repo/` (including the hidden `.github/` directory) into the root of the data repository:
+   - `<owner>/overprint-sg` (monorepo code)
+   - `<owner>/overprint-sg-data` (public JSONL data and daily workflow)
+   > Both repositories must share the same owner because `daily.yml` checks out `${{ github.repository_owner }}/overprint-sg` alongside `overprint-sg-data` and pushes using the built-in `GITHUB_TOKEN` (no Personal Access Token required).
+2. Push the monorepo to `<owner>/overprint-sg` (`main` branch).
+3. Initialize `<owner>/overprint-sg-data` by copying everything inside `infra/data-repo/` (including the hidden `.github/` directory) into the root of the data repository:
    ```bash
-   git clone https://github.com/<owner>/sg-news-overprint-data.git
-   cp -R /path/to/sg-news-overprint/infra/data-repo/. sg-news-overprint-data/
-   cd sg-news-overprint-data
+   git clone https://github.com/<owner>/overprint-sg-data.git
+   cp -R /path/to/overprint-sg/infra/data-repo/. overprint-sg-data/
+   cd overprint-sg-data
    git add .github/workflows/daily.yml LICENSE README.md
    git commit -m "chore: initialize data repository template"
    git push -u origin main
    ```
 
 ### Step B — Provision Cloudflare D1 and Scraping Worker Secrets
-Run these commands from the `sg-news-overprint` monorepo root after authenticating Wrangler (`pnpm --filter @overprint/scraping-worker exec wrangler login`):
+Run these commands from the `overprint-sg` monorepo root after authenticating Wrangler (`pnpm --filter @overprint/scraping-worker exec wrangler login`):
 
 1. **Create the D1 staging database (`overprint-staging`):**
    ```bash
    pnpm --filter @overprint/scraping-worker exec wrangler d1 create overprint-staging
    ```
 2. **Update `database_id` in `apps/scraping-worker/wrangler.toml`:**
-   Replace the local placeholder `database_id = "00000000-0000-0000-0000-000000000000"` in `apps/scraping-worker/wrangler.toml` with the UUID printed by `wrangler d1 create`, then commit and push that change to `sg-news-overprint`.
+   Replace the local placeholder `database_id = "00000000-0000-0000-0000-000000000000"` in `apps/scraping-worker/wrangler.toml` with the UUID printed by `wrangler d1 create`, then commit and push that change to `overprint-sg`.
 3. **Apply `apps/scraping-worker/schema.sql` to remote D1** (and optionally `--local` for local testing):
    ```bash
    pnpm --filter @overprint/scraping-worker exec wrangler d1 execute overprint-staging --remote --file=./schema.sql
@@ -135,11 +135,11 @@ Run these commands from the `sg-news-overprint` monorepo root after authenticati
      ```bash
      pnpm --filter @overprint/scraping-worker exec wrangler secret put USER_AGENT_CONTACT
      ```
-5. **Deploy the Worker** (either manually once via `pnpm --filter @overprint/scraping-worker exec wrangler deploy` or automatically via GitHub Actions after Step C) and note its deployed URL (e.g. `https://sg-news-overprint-scraper.<subdomain>.workers.dev`).
+5. **Deploy the Worker** (either manually once via `pnpm --filter @overprint/scraping-worker exec wrangler deploy` or automatically via GitHub Actions after Step C) and note its deployed URL (e.g. `https://overprint-sg-scraper.<subdomain>.workers.dev`).
 
 ### Step C — Configure GitHub Secrets and Variables
 
-#### 1. On `<owner>/sg-news-overprint` (Code Repository)
+#### 1. On `<owner>/overprint-sg` (Code Repository)
 Navigate to **Settings → Secrets and variables → Actions → Secrets** and add:
 
 | Name | Kind | Purpose |
@@ -149,24 +149,24 @@ Navigate to **Settings → Secrets and variables → Actions → Secrets** and a
 
 *(If either secret is not yet configured, `.github/workflows/deploy-scraping-worker.yml` still runs lint, test, and dry-run build checks and emits a `::notice::` skipping the live `wrangler deploy` step.)*
 
-#### 2. On `<owner>/sg-news-overprint-data` (Data Repository)
+#### 2. On `<owner>/overprint-sg-data` (Data Repository)
 Navigate to **Settings → Secrets and variables → Actions** and configure:
 
 | Name | Kind | Purpose |
 |---|---|---|
 | `EXPORT_TOKEN` | **Repository Secret** (*Secrets* tab) | Bearer token matching the Worker's `EXPORT_TOKEN` secret. |
-| `OVERPRINT_EXPORT_URL` | **Repository Variable** (*Variables* tab; also falls back to *Secrets* if stored there) | Deployed Worker base URL (e.g. `https://sg-news-overprint-scraper.<subdomain>.workers.dev`) or `/export` URL (`https://.../export`). |
+| `OVERPRINT_EXPORT_URL` | **Repository Variable** (*Variables* tab; also falls back to *Secrets* if stored there) | Deployed Worker base URL (e.g. `https://overprint-sg-scraper.<subdomain>.workers.dev`) or `/export` URL (`https://.../export`). |
 
 ### Step D — Smoke Test and Manual Backfill
 1. Verify the Worker health check and export endpoint:
    ```bash
-   curl -fsS "https://sg-news-overprint-scraper.<subdomain>.workers.dev/health"
+   curl -fsS "https://overprint-sg-scraper.<subdomain>.workers.dev/health"
    curl -fsS -H "Authorization: Bearer <EXPORT_TOKEN>" \
-     "https://sg-news-overprint-scraper.<subdomain>.workers.dev/export?date=2026-12-16"
+     "https://overprint-sg-scraper.<subdomain>.workers.dev/export?date=2026-12-16"
    ```
 2. Trigger a manual daily workflow run (optionally passing a `YYYY-MM-DD` SGT date for backfill):
    ```bash
-   gh workflow run daily.yml -R <owner>/sg-news-overprint-data -f date=2026-12-16
+   gh workflow run daily.yml -R <owner>/overprint-sg-data -f date=2026-12-16
    ```
 
 ---

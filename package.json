@@ -1,5 +1,5 @@
 {
-  "name": "sg-news-overprint",
+  "name": "overprint-sg",
   "private": true,
   "scripts": {
     "build": "turbo run build",
