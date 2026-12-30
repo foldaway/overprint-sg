@@ -453,6 +453,9 @@ describe("source-specific rules and edge cases", () => {
       expect(record!.standfirst).toMatch(/[.!?]["'\u2019\u201d)]*$/);
       // No sentence end may be glued to a following capital letter.
       expect(record!.standfirst).not.toMatch(/[a-z][.!?][A-Z]/);
+      // The fixture links are http://; the stored URL is always https://.
+      expect(item.link.startsWith("http://")).toBe(true);
+      expect(record!.url.startsWith("https://www.asiaone.com/")).toBe(true);
     }
   });
 

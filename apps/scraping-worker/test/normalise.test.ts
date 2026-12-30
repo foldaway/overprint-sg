@@ -42,8 +42,16 @@ describe("canonicaliseUrl", () => {
     );
   });
 
-  it("accepts http URLs", () => {
-    expect(canonicaliseUrl("http://example.com/a?b=c")).toBe("http://example.com/a");
+  it("upgrades http URLs to https", () => {
+    expect(canonicaliseUrl("http://example.com/a?b=c")).toBe("https://example.com/a");
+    expect(canonicaliseUrl("HTTP://Example.com/a")).toBe("https://example.com/a");
+  });
+
+  it("gives the same id to the http and https forms of one article", async () => {
+    const http = canonicaliseUrl("http://www.asiaone.com/singapore/sfa-recall");
+    const https = canonicaliseUrl("https://www.asiaone.com/singapore/sfa-recall");
+    expect(http).toBe(https);
+    expect(await computeRecordId(http)).toBe(await computeRecordId(https));
   });
 
   it("ignores surrounding whitespace", () => {

@@ -55,7 +55,7 @@ Every line in `meta/{source}/{YYYY}/{MM}.jsonl` is a UTF-8 JSON object validated
 | `sections` | `string[]` | No | `minItems: 1`, `uniqueItems: true`, items `minLength: 1` | Distinct section feeds where the article was observed (e.g. `["singapore"]` or `["singapore", "business"]`), union-merged in order of discovery. |
 | `subsection` | `string \| null` | Yes | — | Fine-grained outlet subsection when derivable (e.g. `"courts-crime"` from Straits Times URL paths `/singapore/<subsection>/`), or `null`. |
 | `format` | `string` | No | `"news"` \| `"commentary"` \| `"explainer"` \| `"column"` \| `"lifestyle"` | Editorial format assigned from outlet-specific URL and headline rules (defaults to `"news"`). |
-| `url` | `string` | No | `^https?://` | Canonical HTTP(S) article URL with scheme and hostname lowercased and query string (`?...`) and fragment (`#...`) removed. |
+| `url` | `string` | No | `^https?://` | Canonical article URL: `https` scheme (`http` links are upgraded), hostname lowercased, and query string (`?...`) and fragment (`#...`) removed. |
 | `title` | `string` | No | `minLength: 1` | Single-line plain-text headline (HTML tags stripped, HTML entities decoded, whitespace collapsed and trimmed). |
 | `standfirst` | `string` | No | — | Single-line plain-text summary/excerpt (`""` when the outlet provides none; truncated to the first sentence for full-text feeds). |
 | `published_at` | `string \| null` | Yes | `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$` | Publication timestamp normalized to UTC ISO-8601 (`Z`), or `null` when missing or unparseable in the upstream feed/page. |
@@ -74,8 +74,9 @@ Every line in `meta/{source}/{YYYY}/{MM}.jsonl` is a UTF-8 JSON object validated
 
 ### 4.1 Canonical URL and `id` Generation
 1. Trim whitespace and parse the raw link as an `http:` or `https:` URL.
-2. Strip any query parameters (`url.search = ""`) and fragment (`url.hash = ""`), producing the canonical `url`.
-3. Compute `id = sha1(canonical_url)` as a 40-character lowercase hexadecimal digest.
+2. Upgrade `http:` to `https:`. Feeds can give the same article under both schemes (AsiaOne does), and every outlet serves HTTPS.
+3. Strip any query parameters (`url.search = ""`) and fragment (`url.hash = ""`), producing the canonical `url`.
+4. Compute `id = sha1(canonical_url)` as a 40-character lowercase hexadecimal digest.
 
 ### 4.2 Timezone Handling and Singapore Time (`UTC+8`) Bucketing
 - **Storage in UTC:** `published_at` and `fetched_at` are always stored in UTC (`...Z`).
