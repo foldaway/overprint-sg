@@ -9,8 +9,12 @@ const USER_AGENT_BASE = "OverprintSG/0.1";
 const USER_AGENT_REPO_URL = "https://github.com/foldaway/overprint-sg";
 
 /**
- * Canonical form of an article URL: lowercase scheme and host, original path,
- * no query string and no fragment.
+ * Canonical form of an article URL: `https` scheme, lowercase host, original
+ * path, no query string and no fragment.
+ *
+ * `http` is upgraded to `https` because feeds mix the two for the same
+ * article (AsiaOne), and the record `id` is a hash of this URL. Every
+ * configured outlet serves its articles over HTTPS.
  *
  * @throws {TypeError} when `rawUrl` is not a valid HTTP(S) URL.
  */
@@ -18,6 +22,12 @@ export function canonicaliseUrl(rawUrl: string): string {
   const url = new URL(rawUrl.trim());
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     throw new TypeError(`Unsupported URL protocol: ${url.protocol}`);
+  }
+  if (url.protocol === "http:") {
+    url.protocol = "https:";
+    if (url.port === "443") {
+      url.port = "";
+    }
   }
   url.search = "";
   url.hash = "";
